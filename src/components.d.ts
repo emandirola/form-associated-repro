@@ -6,22 +6,18 @@
  */
 import { HTMLStencilElement, JSXBase } from "@stencil/core/internal";
 export namespace Components {
+    interface FormAssociatedWrapper {
+    }
     interface MyComponent {
-        /**
-          * The first name
-         */
-        "first": string;
-        /**
-          * The last name
-         */
-        "last": string;
-        /**
-          * The middle name
-         */
-        "middle": string;
     }
 }
 declare global {
+    interface HTMLFormAssociatedWrapperElement extends Components.FormAssociatedWrapper, HTMLStencilElement {
+    }
+    var HTMLFormAssociatedWrapperElement: {
+        prototype: HTMLFormAssociatedWrapperElement;
+        new (): HTMLFormAssociatedWrapperElement;
+    };
     interface HTMLMyComponentElement extends Components.MyComponent, HTMLStencilElement {
     }
     var HTMLMyComponentElement: {
@@ -29,25 +25,17 @@ declare global {
         new (): HTMLMyComponentElement;
     };
     interface HTMLElementTagNameMap {
+        "form-associated-wrapper": HTMLFormAssociatedWrapperElement;
         "my-component": HTMLMyComponentElement;
     }
 }
 declare namespace LocalJSX {
+    interface FormAssociatedWrapper {
+    }
     interface MyComponent {
-        /**
-          * The first name
-         */
-        "first"?: string;
-        /**
-          * The last name
-         */
-        "last"?: string;
-        /**
-          * The middle name
-         */
-        "middle"?: string;
     }
     interface IntrinsicElements {
+        "form-associated-wrapper": FormAssociatedWrapper;
         "my-component": MyComponent;
     }
 }
@@ -55,6 +43,7 @@ export { LocalJSX as JSX };
 declare module "@stencil/core" {
     export namespace JSX {
         interface IntrinsicElements {
+            "form-associated-wrapper": LocalJSX.FormAssociatedWrapper & JSXBase.HTMLAttributes<HTMLFormAssociatedWrapperElement>;
             "my-component": LocalJSX.MyComponent & JSXBase.HTMLAttributes<HTMLMyComponentElement>;
         }
     }
